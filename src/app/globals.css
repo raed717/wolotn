@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Short viewports (small laptops, browser with toolbars): tighter vertical rhythm. */
+@custom-variant short (@media (max-height: 760px));
+
+/*
+ * WOLO design tokens
+ * ink      #150A24  deep violet-black, drawn from the logo's purple
+ * survey   #F4F4F6  cool survey-sheet grey, the main light surface
+ * violet   #652095  logo violet, links and focus on light surfaces
+ * crimson  #DB084B  logo midpoint
+ * signal   #ED630A  logo orange, accents on dark surfaces only (fails text contrast on light)
+ * The full gradient is reserved for "fiber" lines and the hero point cloud.
+ */
+@theme {
+  --color-ink: #150a24;
+  --color-ink-raised: #20123a;
+  --color-ink-line: #3a2a52;
+  --color-mist: #bdb5ca;
+  --color-survey: #f4f4f6;
+  --color-paper: #ffffff;
+  --color-line: #dedbe4;
+  --color-graphite: #5b5566;
+  --color-violet: #652095;
+  --color-violet-data: #8442bc;
+  --color-crimson: #db084b;
+  --color-signal: #ed630a;
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --ease-survey: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-survey);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-violet);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-ink :focus-visible {
+    outline-color: var(--color-signal);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Expanded Archivo: the display voice. Used for headings only. */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 125;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .display-tight {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 112;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  /* Mono labels: coordinates, units, metadata. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* The fiber: the logo gradient as a 2px line. */
+  .fiber {
+    background-image: linear-gradient(90deg, #652095 0%, #db084b 55%, #ed630a 100%);
+  }
+
+  .fiber-text {
+    background-image: linear-gradient(90deg, #a35ad8 0%, #ff3d6e 50%, #ff8a3d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .prose-wolo p + p {
+    margin-top: 1rem;
+  }
+}
+
+/*
+ * Home hero entrance. Plain CSS so it starts with the first paint instead of
+ * waiting for hydration. Each element sets its own --d delay. Only applied when
+ * motion is allowed, so nothing is ever hidden for reduced-motion users.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+  }
+  .hero-wipe {
+    animation: hero-wipe 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+  }
+  .hero-bar {
+    animation: hero-bar 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+  }
+  .hero-fade {
+    animation: hero-fade 1.8s ease-out var(--d, 0ms) both;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Slides in from the left while a clip uncovers the line, like a scan pass.
+   Negative insets keep glyph overhangs visible once it settles. */
+@keyframes hero-wipe {
+  from {
+    opacity: 0;
+    transform: translateX(-72px);
+    clip-path: inset(-20% 100% -20% -10%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
+
+@keyframes hero-bar {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

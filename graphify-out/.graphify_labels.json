@@ -1,0 +1,20 @@
+{
+  "0": "config.ts",
+  "1": "projects/[slug]/page.tsx",
+  "2": "about/page.tsx",
+  "3": "dependencies",
+  "4": "devDependencies",
+  "5": "compilerOptions",
+  "6": "services/[slug]/page.tsx",
+  "7": "get-dictionary.ts",
+  "8": "contact-form.tsx",
+  "9": "hasLocale",
+  "10": "[lang]/page.tsx",
+  "12": "README.md",
+  "13": "AGENTS.md",
+  "14": "not-found.tsx",
+  "15": "eslint.config.mjs",
+  "16": "next.config.ts",
+  "17": "build-image-manifest.py",
+  "18": "manifest.ts"
+}
