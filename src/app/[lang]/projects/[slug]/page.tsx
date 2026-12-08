@@ -13,7 +13,7 @@ import { getService } from "@/data/services";
 import { hasLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { pathsFor } from "@/lib/pages";
-import { DrawLine, Reveal } from "@/components/ui/reveal";
+import { Reveal } from "@/components/ui/reveal";
 import { cardFrom, stagger } from "@/components/ui/motion-presets";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";

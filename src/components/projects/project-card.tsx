@@ -30,7 +30,7 @@ export function ProjectCard({ project, locale, sizes = "(min-width: 1024px) 33vw
           imgClassName="transition-transform duration-700 ease-[var(--ease-survey)] group-hover:scale-[1.03]"
         />
         {project.status === "ongoing" && (
-          <span className="label absolute left-3 top-3 bg-ink px-2 py-1 text-[0.6875rem] text-paper">●&nbsp;{locale === "fr" ? "En cours" : "Ongoing"}</span>
+          <span className="label absolute left-3 top-3 bg-ink px-2 py-1 text-[0.6875rem] text-paper">●&nbsp;{{ fr: "En cours", en: "Ongoing", it: "In corso" }[locale]}</span>
         )}
       </div>
       <div className="flex flex-1 flex-col p-5 md:p-6">

@@ -13,17 +13,18 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { pathsFor } from "@/lib/pages";
 import { DrawLine, Reveal } from "@/components/ui/reveal";
-import { cardFrom, stagger } from "@/components/ui/motion-presets";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 
 const teamImage = media("/images/about/team-method.png", {
   fr: "L'équipe WOLO au travail",
   en: "The WOLO team at work",
+  it: "Il team WOLO al lavoro",
 });
 const visionImage = media("/images/about/vision.png", {
   fr: "La vision de WOLO : précision, impact durable, collaboration",
   en: "WOLO's vision: precision, lasting impact, collaboration",
+  it: "La visione di WOLO: precisione, impatto duraturo, collaborazione",
 });
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">) {
@@ -96,7 +97,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+      <section id="figures" className="scroll-mt-24 mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
         <Reveal from="left">
           <SectionHeading title={dict.about.figuresTitle} lead={dict.home.figuresLead} />
         </Reveal>

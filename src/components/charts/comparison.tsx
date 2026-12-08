@@ -23,7 +23,7 @@ export function Comparison({ data, locale, labels }: { data: ComparisonData; loc
       </figcaption>
 
       {!single && (
-        <ul className="mt-5 flex flex-wrap gap-5" aria-label={locale === "fr" ? "Légende" : "Legend"}>
+        <ul className="mt-5 flex flex-wrap gap-5" aria-label={{ fr: "Légende", en: "Legend", it: "Legenda" }[locale]}>
           {data.entities.map((e, i) => (
             <li key={e.id} className="flex items-center gap-2 text-sm">
               <span aria-hidden className="size-3 rounded-xs" style={{ background: CHART_COLORS[i] }} />

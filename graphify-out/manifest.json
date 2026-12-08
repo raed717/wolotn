@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "src/app/[lang]/about/page.tsx": {
-    "mtime": 1796644440.9367878,
-    "ast_hash": "d05c2bd50a9d0302d23998cff24202c4",
+    "mtime": 1796731049.4347603,
+    "ast_hash": "a0cf8d8c5d095efd3b6928237497185e",
     "semantic_hash": ""
   },
   "src/app/[lang]/contact/page.tsx": {
@@ -35,33 +35,33 @@
     "semantic_hash": ""
   },
   "src/app/[lang]/not-found.tsx": {
-    "mtime": 1796643941.3074183,
-    "ast_hash": "25292a397de57deaa544ce18657dfd7f",
+    "mtime": 1796731061.0019386,
+    "ast_hash": "0c6d359f3bc2371bb831f3728d00862a",
     "semantic_hash": ""
   },
   "src/app/[lang]/page.tsx": {
-    "mtime": 1796644440.8982804,
-    "ast_hash": "ca97410de2b760abe0fd990d7f006c9b",
+    "mtime": 1796728478.5755012,
+    "ast_hash": "3f50e2d4406340caf911c1f7feaeeaf5",
     "semantic_hash": ""
   },
   "src/app/[lang]/projects/[slug]/page.tsx": {
-    "mtime": 1796644553.6370375,
-    "ast_hash": "9b5f828fc1d19e763c9cf9b94da9f3ea",
+    "mtime": 1796726825.990661,
+    "ast_hash": "de0647e7d6cc494806d67e0a697a8e4c",
     "semantic_hash": ""
   },
   "src/app/[lang]/projects/page.tsx": {
-    "mtime": 1796643803.7596166,
-    "ast_hash": "bf2c3d5b7bf99b0ca06df856cfd673ff",
+    "mtime": 1796730597.5637033,
+    "ast_hash": "e2ee87feef35d1f6ff7ee314b6e85fa3",
     "semantic_hash": ""
   },
   "src/app/[lang]/services/[slug]/page.tsx": {
-    "mtime": 1796644440.900562,
-    "ast_hash": "a5e12261d52789cfa4b5f9a3b7873bc6",
+    "mtime": 1796731114.644742,
+    "ast_hash": "f3967abc5a5e66a893897aac425ec01b",
     "semantic_hash": ""
   },
   "src/app/[lang]/services/page.tsx": {
-    "mtime": 1796644440.8992846,
-    "ast_hash": "b0bcc8ba7dbda5cec09869d1656ee5b8",
+    "mtime": 1796726826.0505917,
+    "ast_hash": "e0eabf26890a2d32e325bca6724d9f6f",
     "semantic_hash": ""
   },
   "src/app/api/contact/route.ts": {
@@ -90,8 +90,8 @@
     "semantic_hash": ""
   },
   "src/components/charts/comparison.tsx": {
-    "mtime": 1796644199.6228032,
-    "ast_hash": "1a113f17c2d3ea7afa8fa536941718f1",
+    "mtime": 1796731114.643794,
+    "ast_hash": "afbad06ccea2d944c3b8cfcfcf38e77d",
     "semantic_hash": ""
   },
   "src/components/charts/data-table.tsx": {
@@ -125,8 +125,8 @@
     "semantic_hash": ""
   },
   "src/components/layout/page-header.tsx": {
-    "mtime": 1796644440.8982804,
-    "ast_hash": "40cea1b57c496ad20f60dd031a61964f",
+    "mtime": 1796731123.7657144,
+    "ast_hash": "27831a6dd9a8c0bba3b252a5478de454",
     "semantic_hash": ""
   },
   "src/components/layout/site-footer.tsx": {
@@ -135,8 +135,8 @@
     "semantic_hash": ""
   },
   "src/components/layout/site-header.tsx": {
-    "mtime": 1796643984.2457688,
-    "ast_hash": "77cc2f107ef49df6f515b0192a0b9b81",
+    "mtime": 1796731114.6418362,
+    "ast_hash": "65924b66c6950a774e9dad7c82695ea4",
     "semantic_hash": ""
   },
   "src/components/projects/gallery.tsx": {
@@ -145,13 +145,8 @@
     "semantic_hash": ""
   },
   "src/components/projects/project-card.tsx": {
-    "mtime": 1796643488.2131333,
-    "ast_hash": "1404d444eb829138025998434431d1d8",
-    "semantic_hash": ""
-  },
-  "src/components/projects/project-filter.tsx": {
-    "mtime": 1796644440.9336367,
-    "ast_hash": "5e398377d7ad370987e23bfb51642f0f",
+    "mtime": 1796731114.643794,
+    "ast_hash": "26bce8936f74d1812c0757e4dcc70746",
     "semantic_hash": ""
   },
   "src/components/sections/cta-band.tsx": {
@@ -185,8 +180,8 @@
     "semantic_hash": ""
   },
   "src/components/ui/section-heading.tsx": {
-    "mtime": 1796643481.6880794,
-    "ast_hash": "a9c5288acd3b246857c0d178b36d160a",
+    "mtime": 1796728478.5744948,
+    "ast_hash": "3ef9aa1bdbceeb6b616135ef5894d484",
     "semantic_hash": ""
   },
   "src/components/ui/social-icons.tsx": {
@@ -195,18 +190,18 @@
     "semantic_hash": ""
   },
   "src/data/about.ts": {
-    "mtime": 1796643213.5017614,
-    "ast_hash": "1aa4deab86759f0c2350da351477aaed",
+    "mtime": 1796731049.5451138,
+    "ast_hash": "6193878d3295d375a47e0fa2d09eb624",
     "semantic_hash": ""
   },
   "src/data/company.ts": {
-    "mtime": 1796642937.7189705,
-    "ast_hash": "f32cb5903adaa5b066950e7b40c0d441",
+    "mtime": 1796731049.5491233,
+    "ast_hash": "030bafaa77197e909e2883144c8a1e70",
     "semantic_hash": ""
   },
   "src/data/image-manifest.ts": {
-    "mtime": 1796643007.0256653,
-    "ast_hash": "27687170313182b77f16fcbd0c6856b0",
+    "mtime": 1796726705.791508,
+    "ast_hash": "3f03cd033a15320afb9d875ac8658d61",
     "semantic_hash": ""
   },
   "src/data/media.ts": {
@@ -215,33 +210,33 @@
     "semantic_hash": ""
   },
   "src/data/projects.ts": {
-    "mtime": 1796643723.437402,
-    "ast_hash": "f519e127593a63fe10de02a1b7c68f7b",
+    "mtime": 1796731049.6346216,
+    "ast_hash": "7b72bb9ba2c70f8ebe8fda503c23183b",
     "semantic_hash": ""
   },
   "src/data/services.ts": {
-    "mtime": 1796642990.4000895,
-    "ast_hash": "92a28180d53309903d8df6d6493d960d",
+    "mtime": 1796731049.636623,
+    "ast_hash": "bd9efd27c619526f7fcceef6cbc8b100",
     "semantic_hash": ""
   },
   "src/i18n/config.ts": {
-    "mtime": 1796642936.9157972,
-    "ast_hash": "4738556cc88b9f7a59de8fa2c8d34857",
+    "mtime": 1796731060.999937,
+    "ast_hash": "3500de228c2aad061d78b0f2e9221130",
     "semantic_hash": ""
   },
   "src/i18n/dictionaries/en.ts": {
-    "mtime": 1796643284.3616679,
-    "ast_hash": "1fa01c15daac1935fffc4cc3063b8b07",
+    "mtime": 1796730527.746506,
+    "ast_hash": "4f5450f30ec97405c5e2243ebdcb24ea",
     "semantic_hash": ""
   },
   "src/i18n/dictionaries/fr.ts": {
-    "mtime": 1796643256.7739806,
-    "ast_hash": "096f57d9bc0b7af524751ba19a156bf6",
+    "mtime": 1796730527.7445033,
+    "ast_hash": "4c07250f92a73ab6c44423062e90f3c3",
     "semantic_hash": ""
   },
   "src/i18n/get-dictionary.ts": {
-    "mtime": 1796643284.4327223,
-    "ast_hash": "e55758f2a965fcea8a420d9ad8bd056a",
+    "mtime": 1796731061.000939,
+    "ast_hash": "6489302e55479b74f784a9a86f3699b5",
     "semantic_hash": ""
   },
   "src/lib/contact-schema.ts": {
@@ -265,8 +260,8 @@
     "semantic_hash": ""
   },
   "src/lib/utils.ts": {
-    "mtime": 1796642937.2895849,
-    "ast_hash": "cf25e2c7e4f7f081c1dbf0e6489f73a1",
+    "mtime": 1796731061.0019386,
+    "ast_hash": "4f460bd30373c45b409b2c12e504f93f",
     "semantic_hash": ""
   },
   "src/proxy.ts": {
@@ -615,8 +610,8 @@
     "semantic_hash": ""
   },
   "public/images/projects/smartown-gis-web-app/3d-panoramas.png": {
-    "mtime": 1755685783.8411348,
-    "ast_hash": "71140ceca9356a400c6e8b74e0c706b6",
+    "mtime": 1764232752.1895115,
+    "ast_hash": "e5a12c6caf27612cac4a4389de0a8a69",
     "semantic_hash": ""
   },
   "public/images/projects/smartown-gis-web-app/cover.jpg": {
@@ -712,6 +707,201 @@
   "src/components/ui/motion-presets.ts": {
     "mtime": 1796644440.8257234,
     "ast_hash": "6e846d8e1549c78bbd8ced010cbd6056",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/cover.jpg": {
+    "mtime": 1796726697.947367,
+    "ast_hash": "7ac880fd6af3151dbc995089ff0b03bc",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/cross-section.jpg": {
+    "mtime": 1796726698.1614556,
+    "ast_hash": "e6c95e9ec46e0f75b3b5a23e925318a6",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/dwg-sections.jpg": {
+    "mtime": 1796726698.1909974,
+    "ast_hash": "f15d4e4fdf2dee4b193998ab2d8cfc8e",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/dwg-sheet.jpg": {
+    "mtime": 1796726698.1778247,
+    "ast_hash": "55fd54a9b21f221aa8b0ed624ae0190a",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/georeferenced.jpg": {
+    "mtime": 1796726698.2272525,
+    "ast_hash": "65fd5ad192cefd51720aa86c169dbbcf",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/laser-scan.jpg": {
+    "mtime": 1796726698.009969,
+    "ast_hash": "e53c65d295d5a34624426bdd9901a25b",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/lod400-model.jpg": {
+    "mtime": 1796726698.130221,
+    "ast_hash": "d3ba8baa0d662fec67e9845942e787a2",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/model-over-scan.jpg": {
+    "mtime": 1796726698.1130126,
+    "ast_hash": "b6d95dd9484865514a2c9d46726f379b",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/plan-deck.jpg": {
+    "mtime": 1796726698.153773,
+    "ast_hash": "a641875c3d0beb2cd29991093af18c91",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/plan-structure.jpg": {
+    "mtime": 1796726698.142374,
+    "ast_hash": "d6f20e4ed3ffe8b4be84966f9857dcad",
+    "semantic_hash": ""
+  },
+  "public/images/projects/bridge-scan-to-bim/section-cuts.jpg": {
+    "mtime": 1796726698.0594516,
+    "ast_hash": "fde4c4204ea7cbfbda8da09ecb518254",
+    "semantic_hash": ""
+  },
+  "public/images/projects/ftth-network-design/pfs-areas-marradi.jpg": {
+    "mtime": 1796726698.4697058,
+    "ast_hash": "41d86b9968a261fdd05b4706cd885f4e",
+    "semantic_hash": ""
+  },
+  "public/images/projects/ftth-network-design/pfs-design-detail.jpg": {
+    "mtime": 1796726698.4831,
+    "ast_hash": "e331a42da59560b05e12d6f69f4421ba",
+    "semantic_hash": ""
+  },
+  "public/images/projects/photogrammetry-pipeline/camera-alignment.jpg": {
+    "mtime": 1796726698.2867458,
+    "ast_hash": "e6a15568c81c41499c56bc4fb597e950",
+    "semantic_hash": ""
+  },
+  "public/images/projects/photogrammetry-pipeline/cover.jpg": {
+    "mtime": 1796726698.2654247,
+    "ast_hash": "3bfbb709d43f473880dd7f1d5806d447",
+    "semantic_hash": ""
+  },
+  "public/images/projects/photogrammetry-pipeline/dense-cloud.jpg": {
+    "mtime": 1796726698.3396406,
+    "ast_hash": "7472c81167b62c8f3aae363ee73b59d9",
+    "semantic_hash": ""
+  },
+  "public/images/projects/photogrammetry-pipeline/elevation-model.jpg": {
+    "mtime": 1796726698.3603706,
+    "ast_hash": "ce28a9d5eb8f8f6e83647d4a239ce4cf",
+    "semantic_hash": ""
+  },
+  "public/images/projects/photogrammetry-pipeline/markers.jpg": {
+    "mtime": 1796726698.3101203,
+    "ast_hash": "0e085f765bff32c0f711ce536387bf5c",
+    "semantic_hash": ""
+  },
+  "public/images/projects/photogrammetry-pipeline/orthophoto.jpg": {
+    "mtime": 1796726698.3897197,
+    "ast_hash": "2450b8e7efaf09583c07197e3e404405",
+    "semantic_hash": ""
+  },
+  "public/images/projects/smartown-gis-web-app/360-vision.jpg": {
+    "mtime": 1796726698.5024786,
+    "ast_hash": "945b6af8f54ddebd4a031a243a6b84a4",
+    "semantic_hash": ""
+  },
+  "public/images/projects/smartown-gis-web-app/network-on-aerial.jpg": {
+    "mtime": 1796726698.5302932,
+    "ast_hash": "f01f8983b1790300b54fe84df7488a90",
+    "semantic_hash": ""
+  },
+  "public/images/projects/smartown-gis-web-app/orthophotos-on-map.jpg": {
+    "mtime": 1796726698.577746,
+    "ast_hash": "f6c93fe62c0db08a9c864814c95639ba",
+    "semantic_hash": ""
+  },
+  "public/images/projects/smartown-gis-web-app/panorama-cable-map.jpg": {
+    "mtime": 1796726698.5453513,
+    "ast_hash": "d9be2aa4c54442bd72f3d826a82967f8",
+    "semantic_hash": ""
+  },
+  "public/images/projects/stereoscopic-3d-restitution/cover.jpg": {
+    "mtime": 1796726698.4154356,
+    "ast_hash": "b86855000611be162037c181a00c6714",
+    "semantic_hash": ""
+  },
+  "public/images/projects/telecom-bim-lod500/lattice-tower.jpg": {
+    "mtime": 1796726698.42636,
+    "ast_hash": "d364addef3d2329cb194d30d0e25e5ad",
+    "semantic_hash": ""
+  },
+  "public/images/projects/telecom-bim-lod500/monopole.jpg": {
+    "mtime": 1796726698.446877,
+    "ast_hash": "22f8326c5ffbdd0f513c1fabd28bae3b",
+    "semantic_hash": ""
+  },
+  "public/images/projects/telecom-bim-lod500/rooftop-antenna.jpg": {
+    "mtime": 1796726698.4398947,
+    "ast_hash": "7726fa4296555d15359df7775197863f",
+    "semantic_hash": ""
+  },
+  "src/components/sections/countries-map.tsx": {
+    "mtime": 1796727919.168238,
+    "ast_hash": "4fac1be503b0d549eb31322918f8e47b",
+    "semantic_hash": ""
+  },
+  "src/components/sections/countries.tsx": {
+    "mtime": 1796727919.3552532,
+    "ast_hash": "948abdb763666d64122844424ad13352",
+    "semantic_hash": ""
+  },
+  "src/components/sections/delivered-tiles.tsx": {
+    "mtime": 1796727802.3333921,
+    "ast_hash": "87cb65ec3f4f2e05a304029baf6a145f",
+    "semantic_hash": ""
+  },
+  "src/components/sections/figure-motifs.tsx": {
+    "mtime": 1796727676.8634458,
+    "ast_hash": "9ffcf1a64a3f8b3f6646d525d32e57d0",
+    "semantic_hash": ""
+  },
+  "src/components/ui/count-up.tsx": {
+    "mtime": 1796727447.830272,
+    "ast_hash": "62f27bbe717f4cbc4db73345483ab2bb",
+    "semantic_hash": ""
+  },
+  "src/components/ui/flag.tsx": {
+    "mtime": 1796727439.5825982,
+    "ast_hash": "dfed6a66b04c7d004e48ef02eea34c5e",
+    "semantic_hash": ""
+  },
+  "src/data/countries.ts": {
+    "mtime": 1796731049.55115,
+    "ast_hash": "c095637fc1064afcc2dd0a9a6892cb9e",
+    "semantic_hash": ""
+  },
+  "src/components/sections/chain-scenes.ts": {
+    "mtime": 1796728614.8988943,
+    "ast_hash": "c9d65db246b1b5c25b38e5314f4af6cc",
+    "semantic_hash": ""
+  },
+  "src/components/sections/data-chain.tsx": {
+    "mtime": 1796728614.899899,
+    "ast_hash": "4966a1cb913ac557601b1a8475a3507d",
+    "semantic_hash": ""
+  },
+  "src/data/chain.ts": {
+    "mtime": 1796731049.547117,
+    "ast_hash": "e11b8b3c3b4f16dd9d17df6efd78a3d0",
+    "semantic_hash": ""
+  },
+  "src/components/projects/projects-explorer.tsx": {
+    "mtime": 1796730812.8775246,
+    "ast_hash": "6a00922626e4a031056f8cb5f8476f27",
+    "semantic_hash": ""
+  },
+  "src/i18n/dictionaries/it.ts": {
+    "mtime": 1796731094.4933383,
+    "ast_hash": "c2ca51184b11302b089ce2929b4d52e6",
     "semantic_hash": ""
   }
 }

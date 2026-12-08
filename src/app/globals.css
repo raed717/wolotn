@@ -129,6 +129,58 @@
   }
 }
 
+/* Light pulses travelling along the fiber strands of the figures tile. Hidden
+   entirely when motion is reduced, leaving the static strands. */
+.fiber-pulse {
+  opacity: 0;
+  stroke-dasharray: 7 93;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fiber-pulse {
+    opacity: 1;
+    animation: fiber-pulse 3.6s linear infinite both;
+  }
+}
+
+@keyframes fiber-pulse {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Arcs on the countries map: a dash of light runs from Tunis outward. */
+.route-pulse {
+  opacity: 0;
+  stroke-dasharray: 6 94;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .route-pulse {
+    opacity: 1;
+    animation: fiber-pulse 3s linear infinite both;
+  }
+  .hq-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hq-ring 2.4s ease-out infinite;
+  }
+}
+
+@keyframes hq-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
 @keyframes hero-rise {
   from {
     opacity: 0;

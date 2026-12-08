@@ -16,11 +16,17 @@ const copy = {
     home: "Back to home",
     projects: "See projects",
   },
+  it: {
+    title: "Pagina non trovata",
+    body: "Questo indirizzo non corrisponde a nessuna pagina. Potrebbe essere cambiato con il rifacimento del sito.",
+    home: "Torna alla home",
+    projects: "Vedi i progetti",
+  },
 };
 
 export default function NotFound() {
   const params = useParams<{ lang?: string }>();
-  const lang = params?.lang === "en" ? "en" : "fr";
+  const lang = params?.lang === "en" || params?.lang === "it" ? params.lang : "fr";
   const t = copy[lang];
   return (
     <section className="on-ink flex min-h-[80svh] items-center bg-ink text-paper">

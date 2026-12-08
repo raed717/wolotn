@@ -13,7 +13,7 @@ import { getServiceBySlug, services } from "@/data/services";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { pathsFor } from "@/lib/pages";
-import { DrawLine, Reveal } from "@/components/ui/reveal";
+import { Reveal } from "@/components/ui/reveal";
 import { cardFrom, stagger } from "@/components/ui/motion-presets";
 import { routes } from "@/lib/routes";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -62,7 +62,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
     .filter((p) => p.areaM2)
     .sort((a, b) => b.areaM2! - a.areaM2!)
     .map((p) => ({ label: p.title[lang], value: p.areaM2! }));
-  const areaTitle = lang === "fr" ? "Surface modélisée par projet" : "Floor area modeled per project";
+  const areaTitle = { fr: "Surface modélisée par projet", en: "Floor area modeled per project", it: "Superficie modellata per progetto" }[lang];
 
   return (
     <>

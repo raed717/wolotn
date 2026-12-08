@@ -6,6 +6,9 @@ import { cn } from "@/lib/utils";
 
 export type Crumb = { name: string; href: string };
 
+/** Breadcrumb label per language, read from the first crumb's path. */
+const crumbLabel: Record<string, string> = { fr: "Fil d'Ariane", en: "Breadcrumb", it: "Percorso di navigazione" };
+
 type Props = {
   crumbs: Crumb[];
   eyebrow?: string;
@@ -21,7 +24,7 @@ export function PageHeader({ crumbs, eyebrow, title, lead, children, className }
     <section className={cn("on-ink relative bg-ink text-paper", className)}>
       <div className="mx-auto max-w-7xl px-5 pb-14 pt-28 md:px-8 md:pb-20 md:pt-36">
         <Reveal from="up" duration={0.6}>
-        <nav aria-label={crumbs[0]?.href.startsWith("/fr") ? "Fil d'Ariane" : "Breadcrumb"}>
+        <nav aria-label={crumbLabel[crumbs[0]?.href.split("/")[1] ?? ""] ?? "Breadcrumb"}>
           <ol className="label flex flex-wrap items-center gap-x-2 gap-y-1 text-mist">
             {crumbs.map((c, i) => (
               <li key={c.href} className="flex items-center gap-2">

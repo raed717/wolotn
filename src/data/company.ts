@@ -16,10 +16,11 @@ export const company = {
     locality: "Tunis",
     postalCode: "1082",
     country: "TN",
-    countryName: { fr: "Tunisie", en: "Tunisia" } satisfies Localized,
+    countryName: { fr: "Tunisie", en: "Tunisia", it: "Tunisia" } satisfies Localized,
     display: {
       fr: "Immeuble Lloyd, 1er étage, Centre Urbain Nord, 1082 Tunis, Tunisie",
       en: "Lloyd Building, 1st floor, Centre Urbain Nord, 1082 Tunis, Tunisia",
+      it: "Immeuble Lloyd, 1° piano, Centre Urbain Nord, 1082 Tunisi, Tunisia",
     } satisfies Localized,
   },
   /** Centre Urbain Nord, Tunis. Used for the map link and LocalBusiness geo. */
@@ -29,5 +30,5 @@ export const company = {
     linkedin: "https://www.linkedin.com/company/wolo-engineering/",
     facebook: "https://www.facebook.com/profile.php?id=100095144259053",
   },
-  areaServed: ["Tunisia", "Italy", "Greece"],
+  areaServed: ["Tunisia", "Italy", "Greece", "Switzerland", "Libya"],
 } as const;

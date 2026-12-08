@@ -1,0 +1,22 @@
+{
+  "0": "services/[slug]/page.tsx",
+  "1": "countries.tsx",
+  "2": "proxy.ts",
+  "3": "dependencies",
+  "4": "devDependencies",
+  "5": "compilerOptions",
+  "6": "cn",
+  "7": "Locale",
+  "8": "contact-form.tsx",
+  "9": "projects/[slug]/page.tsx",
+  "10": "projects.ts",
+  "11": "delivered-tiles.tsx",
+  "12": "README.md",
+  "13": "AGENTS.md",
+  "14": "not-found.tsx",
+  "15": "eslint.config.mjs",
+  "16": "next.config.ts",
+  "17": "build-image-manifest.py",
+  "18": "manifest.ts",
+  "19": "chain-scenes.ts"
+}

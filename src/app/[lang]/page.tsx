@@ -1,17 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { HomeHero } from "@/components/hero/home-hero";
 import { ProjectCard } from "@/components/projects/project-card";
 import { CtaBand } from "@/components/sections/cta-band";
-import { FiguresLedger } from "@/components/sections/figures-ledger";
+import { Countries } from "@/components/sections/countries";
+import { DataChain } from "@/components/sections/data-chain";
+import { DeliveredTiles } from "@/components/sections/delivered-tiles";
 import { Leadership } from "@/components/sections/leadership";
 import { Organizations } from "@/components/sections/organizations";
 import { DrawLine, Reveal } from "@/components/ui/reveal";
 import { cardFrom } from "@/components/ui/motion-presets";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { featuredProjects, getProjectsByService } from "@/data/projects";
-import { services } from "@/data/services";
+import { dataChain } from "@/data/chain";
+import { getService } from "@/data/services";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { pathsFor } from "@/lib/pages";
@@ -43,48 +46,43 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <HomeHero locale={lang} dict={dict} />
 
-      {/* Services: one row per discipline, the tools in mono, project count on the right. */}
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-        <Reveal from="left">
-          <SectionHeading eyebrow={dict.nav.services} title={dict.home.servicesTitle} lead={dict.home.servicesLead} />
-        </Reveal>
-        <ul className="mt-14 border-t-2 border-ink">
-          {services.map((s, i) => {
-            const count = getProjectsByService(s.id).length;
-            return (
-              <Reveal as="li" key={s.id} from="left" delay={i * 0.08} className="group relative border-b border-line">
-                <div className="grid gap-3 py-7 transition-colors md:grid-cols-12 md:items-baseline md:gap-6 md:py-8">
-                  <h3 className="display-tight text-2xl md:col-span-4 md:text-[1.75rem]">
-                    <Link href={routes.service(lang, s)} className="after:absolute after:inset-0 group-hover:text-violet">
-                      {s.name[lang]}
-                    </Link>
-                  </h3>
-                  <p className="max-w-xl leading-relaxed text-graphite md:col-span-5">{s.summary[lang]}</p>
-                  <p className="label flex items-center justify-between gap-4 text-graphite md:col-span-3 md:justify-end">
-                    <span>
-                      {count} {dict.home.projectsLabel}
-                    </span>
-                    <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-violet" />
-                  </p>
-                </div>
-                <div aria-hidden className="fiber absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
-              </Reveal>
-            );
+      {/* Services as a data chain: the same block of points reshaped by each discipline in turn. */}
+      <section aria-labelledby="chain-title">
+        <div className="mx-auto max-w-7xl px-5 pt-20 md:px-8 md:pt-28">
+          <Reveal from="left">
+            <SectionHeading id="chain-title" eyebrow={dict.nav.services} title={dict.home.servicesTitle} lead={dict.home.servicesLead} />
+          </Reveal>
+        </div>
+        <DataChain
+          steps={dataChain.map((c) => {
+            const s = getService(c.service);
+            return {
+              id: s.id,
+              name: s.name[lang],
+              href: routes.service(lang, s),
+              summary: s.summary[lang],
+              input: c.input[lang],
+              output: c.output[lang],
+              count: getProjectsByService(s.id).length,
+            };
           })}
-        </ul>
+          labels={{ in: dict.home.chainIn, out: dict.home.chainOut, cta: dict.home.chainCta, projects: dict.home.projectsLabel, stage: dict.home.chainStage }}
+        />
       </section>
 
-      {/* Key figures ledger */}
-      <section className="border-y border-line bg-paper">
+      {/* Headline figures as tiles; the full ledger lives on the About page. */}
+      <section className="border-t border-line">
         <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
           <Reveal from="left">
             <SectionHeading title={dict.home.figuresTitle} lead={dict.home.figuresLead} />
           </Reveal>
           <div className="mt-14">
-            <FiguresLedger locale={lang} />
+            <DeliveredTiles locale={lang} allLabel={dict.home.allFigures} />
           </div>
         </div>
       </section>
+
+      <Countries locale={lang} dict={dict} />
 
       {/* Featured projects */}
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">

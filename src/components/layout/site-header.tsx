@@ -72,8 +72,6 @@ export function SiteHeader({ locale, nav, services, links, switchMap }: Props) {
     };
   }, [menuOpen]);
 
-  const other = locales.find((l) => l !== locale)!;
-  const otherHref = switchMap[pathname]?.[other] ?? `/${other}`;
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   const primary = [
@@ -101,7 +99,7 @@ export function SiteHeader({ locale, nav, services, links, switchMap }: Props) {
           <span className="display text-lg tracking-tight">WOLO</span>
         </Link>
 
-        <nav aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"} className="hidden lg:block">
+        <nav aria-label={{ fr: "Navigation principale", en: "Main navigation", it: "Navigazione principale" }[locale]} className="hidden lg:block">
           <ul className="flex items-center gap-1 text-sm">
             <li ref={servicesRef} className="relative">
               <button
@@ -156,19 +154,29 @@ export function SiteHeader({ locale, nav, services, links, switchMap }: Props) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href={otherHref}
-            hrefLang={other}
-            lang={other}
-            onClick={() => (document.cookie = `wolo_locale=${other}; path=/; max-age=31536000; samesite=lax`)}
-            className="label rounded border border-ink-line px-2.5 py-1.5 text-mist transition-colors hover:border-signal hover:text-paper"
-            title={nav.switchTo}
-          >
-            <span className="sr-only">{nav.switchTo}: </span>
-            <span aria-hidden className="text-paper">{localeLabels[locale].short}</span>
-            <span aria-hidden className="mx-1 text-ink-line">/</span>
-            <span aria-hidden>{localeLabels[other].short}</span>
-          </Link>
+          <nav aria-label={nav.language} className="flex items-center rounded border border-ink-line p-0.5">
+            {locales.map((l) => {
+              const current = l === locale;
+              return (
+                <Link
+                  key={l}
+                  href={switchMap[pathname]?.[l] ?? `/${l}`}
+                  hrefLang={l}
+                  lang={l}
+                  aria-current={current ? "true" : undefined}
+                  title={localeLabels[l].long}
+                  onClick={() => (document.cookie = `wolo_locale=${l}; path=/; max-age=31536000; samesite=lax`)}
+                  className={cn(
+                    "label rounded-sm px-2 py-1 transition-colors",
+                    current ? "bg-paper/10 text-paper" : "text-mist hover:text-paper",
+                  )}
+                >
+                  <span aria-hidden>{localeLabels[l].short}</span>
+                  <span className="sr-only">{localeLabels[l].long}</span>
+                </Link>
+              );
+            })}
+          </nav>
           <button
             type="button"
             className="grid size-10 place-items-center rounded lg:hidden"
@@ -184,7 +192,7 @@ export function SiteHeader({ locale, nav, services, links, switchMap }: Props) {
 
       {/* Mobile menu */}
       <div id={menuId} hidden={!menuOpen} className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-line bg-ink lg:hidden">
-        <nav aria-label={locale === "fr" ? "Navigation mobile" : "Mobile navigation"} className="px-5 py-6">
+        <nav aria-label={{ fr: "Navigation mobile", en: "Mobile navigation", it: "Navigazione mobile" }[locale]} className="px-5 py-6">
           <p className="label text-mist">{nav.services}</p>
           <ul className="mt-3 divide-y divide-ink-line border-y border-ink-line">
             {services.map((s) => (
