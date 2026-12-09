@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 /**
- * Shared by the contact form (client) and the API route (server).
+ * Used by the contact form in the browser. public/api/contact.php repeats the
+ * same rules on the server: change both together.
  * Error messages are keys of `dict.contact.errors`, translated at display time.
  */
 export const CV_MAX_BYTES = 5 * 1024 * 1024;

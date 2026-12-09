@@ -1,9 +1,22 @@
 import path from "node:path";
 import type { NextConfig } from "next";
+import { IMAGE_WIDTHS, IMAGE_THUMB_WIDTHS } from "./src/lib/image-widths";
 
+/**
+ * Static export: `npm run build` writes a self-contained site to out/, uploaded
+ * as-is to the OVH shared hosting over SFTP (see README.md, "Deployment").
+ *
+ * What a server used to do now lives next to the files:
+ * - language redirect, old-site redirects, headers, caching → public/.htaccess
+ * - contact form → public/api/contact.php
+ * - image resizing → scripts/optimize-images.mjs (run after next build) + src/lib/image-loader.ts
+ */
 const nextConfig: NextConfig = {
-  // The whole site is prerendered at build time (generateStaticParams on every
-  // dynamic segment), so Cache Components / Partial Prefetching are not needed.
+  output: "export",
+  experimental: {
+    // src/app/global-not-found.tsx becomes out/404.html (the site has one root layout per language).
+    globalNotFound: true,
+  },
   turbopack: {
     // The repository sits inside a folder with its own lockfile; pin the root to this app.
     root: path.join(__dirname),
@@ -15,21 +28,13 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [75, 85],
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    // Every width listed here is pre-generated as WebP by scripts/optimize-images.mjs.
+    deviceSizes: [...IMAGE_WIDTHS],
+    imageSizes: [...IMAGE_THUMB_WIDTHS],
   },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-        ],
-      },
-    ];
-  },
+  allowedDevOrigins: ["192.168.0.189"],
 };
 
 export default nextConfig;

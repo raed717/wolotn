@@ -2,32 +2,12 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-
-const copy = {
-  fr: {
-    title: "Page introuvable",
-    body: "Cette adresse ne correspond à aucune page. Elle a peut-être changé lors de la refonte du site.",
-    home: "Retour à l'accueil",
-    projects: "Voir les projets",
-  },
-  en: {
-    title: "Page not found",
-    body: "This address does not match any page. It may have changed when the site was rebuilt.",
-    home: "Back to home",
-    projects: "See projects",
-  },
-  it: {
-    title: "Pagina non trovata",
-    body: "Questo indirizzo non corrisponde a nessuna pagina. Potrebbe essere cambiato con il rifacimento del sito.",
-    home: "Torna alla home",
-    projects: "Vedi i progetti",
-  },
-};
+import { notFoundCopy } from "@/components/layout/not-found-copy";
 
 export default function NotFound() {
   const params = useParams<{ lang?: string }>();
   const lang = params?.lang === "en" || params?.lang === "it" ? params.lang : "fr";
-  const t = copy[lang];
+  const t = notFoundCopy[lang];
   return (
     <section className="on-ink flex min-h-[80svh] items-center bg-ink text-paper">
       <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-32 md:px-8">

@@ -1,4 +1,7 @@
 import type { MetadataRoute } from "next";
+
+// Written once at build time (static export).
+export const dynamic = "force-static";
 import { company } from "@/data/company";
 import { localeTags, locales } from "@/i18n/config";
 import { allPages } from "@/lib/pages";

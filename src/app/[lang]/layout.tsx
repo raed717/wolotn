@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { JsonLd } from "@/components/json-ld";
@@ -10,12 +9,9 @@ import { services } from "@/data/services";
 import { hasLocale, localeTags, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { languageSwitchMap } from "@/lib/pages";
+import { fontVariables } from "@/lib/fonts";
 import { routes } from "@/lib/routes";
 import { organizationJsonLd } from "@/lib/seo";
-
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
-const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans", display: "swap" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
 
 export const dynamicParams = false;
 
@@ -61,7 +57,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   }));
 
   return (
-    <html lang={localeTags[lang]} className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang={localeTags[lang]} className={fontVariables} suppressHydrationWarning>
       <body className="min-h-dvh">
         <SiteHeader
           locale={lang}

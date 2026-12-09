@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 
+// Written once at build time (static export).
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "WOLO Tunisie",

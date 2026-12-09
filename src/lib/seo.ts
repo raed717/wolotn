@@ -17,6 +17,24 @@ type PageMeta = {
 };
 
 /**
+ * Social sharing card (Open Graph / Twitter): the home hero, one per language,
+ * 1200 × 630. Used by every page that has no image of its own.
+ * To refresh: screenshot /fr, /en and /it at a 1200 × 630 viewport, save as public/og/wolo-<lang>.jpg.
+ */
+const ogCardAlt: Record<Locale, string> = {
+  fr: "WOLO, bureau d'études à Tunis : du réel au numérique. Nuage de points classifié en sol, végétation, bâti et réseau.",
+  en: "WOLO, engineering firm in Tunis: from real to digital. Point cloud classified into ground, vegetation, buildings and network.",
+  it: "WOLO, studio di ingegneria a Tunisi: dal reale al digitale. Nuvola di punti classificata in terreno, vegetazione, edifici e rete.",
+};
+
+export const defaultOgImage = (locale: Locale) => ({
+  src: `/og/wolo-${locale}.jpg`,
+  alt: ogCardAlt[locale],
+  width: 1200,
+  height: 630,
+});
+
+/**
  * Per-page metadata: canonical URL, hreflang alternates for both languages plus
  * x-default, and Open Graph / Twitter cards.
  */
@@ -25,7 +43,8 @@ export function pageMetadata({ locale, title, description, paths, keywords, imag
   for (const l of locales) languages[localeTags[l]] = paths[l];
   languages["x-default"] = paths.fr;
 
-  const images = image ? [{ url: image.src, alt: image.alt, width: image.width, height: image.height }] : undefined;
+  const card = image ?? defaultOgImage(locale);
+  const images = [{ url: card.src, alt: card.alt, width: card.width, height: card.height }];
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -42,7 +61,7 @@ export function pageMetadata({ locale, title, description, paths, keywords, imag
       alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocales[l]),
       images,
     },
-    twitter: { card: "summary_large_image", title, description, images: image ? [image.src] : undefined },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: card.src, alt: card.alt }] },
   };
 }
 

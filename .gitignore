@@ -42,3 +42,6 @@ next-env.d.ts
 
 # keep the template
 !.env.example
+
+# Contact form settings with the mailbox password (template: deploy/contact.config.example.php)
+/deploy/contact.config.php

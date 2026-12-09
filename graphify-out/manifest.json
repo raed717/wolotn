@@ -5,13 +5,13 @@
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1796643617.9093866,
-    "ast_hash": "2709de21b6b8259e66b60457c21aa993",
+    "mtime": 1796801220.536739,
+    "ast_hash": "bab5fa09234935937f8bb743550aa7de",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796643395.6921208,
-    "ast_hash": "1a760c31e64774085e25694df32f2c72",
+    "mtime": 1796737768.8729138,
+    "ast_hash": "879e3c0a3beaaa375d9b4ff4279fb66b",
     "semantic_hash": ""
   },
   "scripts/build-image-manifest.py": {
@@ -30,18 +30,18 @@
     "semantic_hash": ""
   },
   "src/app/[lang]/layout.tsx": {
-    "mtime": 1796644199.6215665,
-    "ast_hash": "e5cafd8032ef487851282ccc6f938082",
+    "mtime": 1796736121.4043696,
+    "ast_hash": "f8fa2782061ca7708a7e5df276f9f862",
     "semantic_hash": ""
   },
   "src/app/[lang]/not-found.tsx": {
-    "mtime": 1796731061.0019386,
-    "ast_hash": "0c6d359f3bc2371bb831f3728d00862a",
+    "mtime": 1796736121.4053705,
+    "ast_hash": "b34ed46f376b9dbd21cb05a009345ca6",
     "semantic_hash": ""
   },
   "src/app/[lang]/page.tsx": {
-    "mtime": 1796728478.5755012,
-    "ast_hash": "3f50e2d4406340caf911c1f7feaeeaf5",
+    "mtime": 1796744529.0857804,
+    "ast_hash": "9683959fd18610e12a257b542d134217",
     "semantic_hash": ""
   },
   "src/app/[lang]/projects/[slug]/page.tsx": {
@@ -64,24 +64,19 @@
     "ast_hash": "e0eabf26890a2d32e325bca6724d9f6f",
     "semantic_hash": ""
   },
-  "src/app/api/contact/route.ts": {
-    "mtime": 1796643922.4883704,
-    "ast_hash": "89b79e8f7a86a5b4e14e16193aecf6dc",
-    "semantic_hash": ""
-  },
   "src/app/manifest.ts": {
-    "mtime": 1796643941.9306898,
-    "ast_hash": "e5ca2055cc0ad03940ada1a466aeea00",
+    "mtime": 1796735947.4146128,
+    "ast_hash": "801ee7bab4cccf4acbd6f8c03af5fc6e",
     "semantic_hash": ""
   },
   "src/app/robots.ts": {
-    "mtime": 1796643941.7869697,
-    "ast_hash": "46cc93abc41f867cdec152a036b42d2e",
+    "mtime": 1796735947.662577,
+    "ast_hash": "c5117157a8dd955d530b88b2db3d327f",
     "semantic_hash": ""
   },
   "src/app/sitemap.ts": {
-    "mtime": 1796643941.5556538,
-    "ast_hash": "752a8b0d0cb1dc5e945f9f1a29f40b60",
+    "mtime": 1796735947.9192724,
+    "ast_hash": "76b677d520a100637835710aafb2aba4",
     "semantic_hash": ""
   },
   "src/components/charts/bar-list.tsx": {
@@ -105,8 +100,8 @@
     "semantic_hash": ""
   },
   "src/components/contact/contact-form.tsx": {
-    "mtime": 1796643922.624055,
-    "ast_hash": "4917cf5f9ec4c36a51c4221da86b6deb",
+    "mtime": 1796735778.3140264,
+    "ast_hash": "f94aa8908ac44d2a6a9d246b184aa213",
     "semantic_hash": ""
   },
   "src/components/hero/home-hero.tsx": {
@@ -240,8 +235,8 @@
     "semantic_hash": ""
   },
   "src/lib/contact-schema.ts": {
-    "mtime": 1796643922.402748,
-    "ast_hash": "f71790e9ab14ddc02955ed66d92dd7bf",
+    "mtime": 1796735778.3152099,
+    "ast_hash": "494a0cf98356f4f08ec249e3facce378",
     "semantic_hash": ""
   },
   "src/lib/pages.ts": {
@@ -255,18 +250,13 @@
     "semantic_hash": ""
   },
   "src/lib/seo.ts": {
-    "mtime": 1796643304.2781327,
-    "ast_hash": "36f6f7739a3394bf5064ed46b402d3dc",
+    "mtime": 1796744525.304848,
+    "ast_hash": "4ef239765876b591064ba70fdae06b37",
     "semantic_hash": ""
   },
   "src/lib/utils.ts": {
     "mtime": 1796731061.0019386,
     "ast_hash": "4f460bd30373c45b409b2c12e504f93f",
-    "semantic_hash": ""
-  },
-  "src/proxy.ts": {
-    "mtime": 1796643304.4521112,
-    "ast_hash": "9c94d03864603368897fb0817c22714f",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -280,8 +270,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796642712.2787788,
-    "ast_hash": "f15aaa42d5d299d091b1171097ea56ad",
+    "mtime": 1796743373.3793392,
+    "ast_hash": "8176a507738f3531391951fd9d140ee5",
     "semantic_hash": ""
   },
   "public/brand/wolo-logo.png": {
@@ -885,8 +875,8 @@
     "semantic_hash": ""
   },
   "src/components/sections/data-chain.tsx": {
-    "mtime": 1796728614.899899,
-    "ast_hash": "4966a1cb913ac557601b1a8475a3507d",
+    "mtime": 1796801702.4864583,
+    "ast_hash": "5744d210b3e3a17ff64dc602a7a55ca2",
     "semantic_hash": ""
   },
   "src/data/chain.ts": {
@@ -902,6 +892,86 @@
   "src/i18n/dictionaries/it.ts": {
     "mtime": 1796731094.4933383,
     "ast_hash": "c2ca51184b11302b089ce2929b4d52e6",
+    "semantic_hash": ""
+  },
+  "deploy/contact.config.example.php": {
+    "mtime": 1796735842.5437317,
+    "ast_hash": "214e355d45dc584e8a5d97109ec62e86",
+    "semantic_hash": ""
+  },
+  "public/api/contact.php": {
+    "mtime": 1796735835.1411624,
+    "ast_hash": "05767049bc6f058f4669da8ae888c53a",
+    "semantic_hash": ""
+  },
+  "scripts/fix-segment-files.mjs": {
+    "mtime": 1796737768.121812,
+    "ast_hash": "c2979be7283b3a6b51cbc2e2e55aaf54",
+    "semantic_hash": ""
+  },
+  "scripts/optimize-images.mjs": {
+    "mtime": 1796735992.1455572,
+    "ast_hash": "b69fc1b078255b0e07a203978860b684",
+    "semantic_hash": ""
+  },
+  "scripts/preview.mjs": {
+    "mtime": 1796737790.2515242,
+    "ast_hash": "7073a8ea182e0a2298ad00624b29e31b",
+    "semantic_hash": ""
+  },
+  "src/app/(root)/layout.tsx": {
+    "mtime": 1796735771.7102306,
+    "ast_hash": "41d1ed3bc28904abf6b34212fe518754",
+    "semantic_hash": ""
+  },
+  "src/app/(root)/page.tsx": {
+    "mtime": 1796735771.8286586,
+    "ast_hash": "7032aea5f8920eb1d7e48f94dae59d0b",
+    "semantic_hash": ""
+  },
+  "src/app/global-not-found.tsx": {
+    "mtime": 1796736230.9571748,
+    "ast_hash": "cbe8614f14aafdae689dde28c6b02986",
+    "semantic_hash": ""
+  },
+  "src/components/layout/not-found-copy.ts": {
+    "mtime": 1796736116.4640768,
+    "ast_hash": "260f0754a25cca4ec937cc62ae619de7",
+    "semantic_hash": ""
+  },
+  "src/lib/fonts.ts": {
+    "mtime": 1796736116.3474252,
+    "ast_hash": "458530a861d3cf44e34e95afa1c20b85",
+    "semantic_hash": ""
+  },
+  "src/lib/image-loader.ts": {
+    "mtime": 1796735739.6061532,
+    "ast_hash": "99ffef93aa921a1f033dcd007b9f3056",
+    "semantic_hash": ""
+  },
+  "src/lib/image-widths.ts": {
+    "mtime": 1796735739.4436226,
+    "ast_hash": "f9ffedc2cb5a6ee9b7e195c231cb25b9",
+    "semantic_hash": ""
+  },
+  "public/og/wolo-en.jpg": {
+    "mtime": 1796744518.104,
+    "ast_hash": "f112bc11459a61df90e3c9d03daa905b",
+    "semantic_hash": ""
+  },
+  "public/og/wolo-fr.jpg": {
+    "mtime": 1796744518.021,
+    "ast_hash": "7b238e2e9ac039074af383ae7ea0fe1a",
+    "semantic_hash": ""
+  },
+  "public/og/wolo-it.jpg": {
+    "mtime": 1796744518.187,
+    "ast_hash": "98aa435429ca8521313ed8957c238197",
+    "semantic_hash": ""
+  },
+  "src/components/sections/chain-engine.ts": {
+    "mtime": 1796801319.3281522,
+    "ast_hash": "3df3d8a78770808e2e966944e3c65cce",
     "semantic_hash": ""
   }
 }

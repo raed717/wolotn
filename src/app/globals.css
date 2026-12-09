@@ -2,6 +2,8 @@
 
 /* Short viewports (small laptops, browser with toolbars): tighter vertical rhythm. */
 @custom-variant short (@media (max-height: 760px));
+/* Data chain section: pinned, scroll-driven version. Same query as PIN_QUERY in data-chain.tsx. */
+@custom-variant pin (@media (min-height: 600px) and (prefers-reduced-motion: no-preference));
 
 /*
  * WOLO design tokens

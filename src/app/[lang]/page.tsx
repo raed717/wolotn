@@ -32,7 +32,6 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">) {
     description: dict.meta.description,
     keywords: dict.meta.keywords,
     paths: pathsFor(routes.home),
-    image: { src: "/images/projects/lidar-classification/cover.png", alt: dict.hero.canvasLabel, width: 902, height: 608 },
   });
 }
 

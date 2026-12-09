@@ -1,0 +1,118 @@
+# WOLO website: static export (Next.js) served by Apache on OVH shared hosting.
+# This file replaces the Node server: HTTPS, language choice, old URLs, clean URLs,
+# headers and caching. Source: public/.htaccess (copied to out/ by `npm run build`).
+
+Options -Indexes -MultiViews
+# Pages are files such as fr/projects.html next to a folder fr/projects/: never add a slash.
+DirectorySlash Off
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType application/manifest+json .webmanifest
+  AddCharset utf-8 .html .css .js .txt .json .xml .webmanifest .svg
+</IfModule>
+
+# Settings files must never be served, even if one is uploaded here by mistake.
+<FilesMatch "(\.config\.php|\.example\.php|\.md)$">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteBase /
+
+# --- 1. One address: https, without www -----------------------------------------
+# OVH terminates TLS in front of Apache and reports it in the HTTPS environment variable
+# (same test as the previous site's .htaccess, which worked on this hosting).
+RewriteCond %{ENV:HTTPS} !on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L,NE]
+
+# --- 2. Pages of the previous site (French only) -----------------------------------
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^Apropos\.html$ /fr/about [R=301,L,NC]
+RewriteRule ^contact\.html$ /fr/contact [R=301,L,NC]
+RewriteRule ^opticalFiber\.html$ /fr/services/fibre-optique [R=301,L,NC]
+RewriteRule ^carto\.html$ /fr/services/cartographie-sig [R=301,L,NC]
+RewriteRule ^BIM\.html$ /fr/services/modelisation-bim [R=301,L,NC]
+RewriteRule ^photogrammetry\.html$ /fr/services/photogrammetrie [R=301,L,NC]
+RewriteRule ^swe\.html$ /fr/services/developpement-logiciel [R=301,L,NC]
+RewriteRule ^urban-planning\.html$ /fr/services [R=301,L,NC]
+RewriteRule ^projets/projetfibre/Check\.html$ /fr/projects/controle-qualite-fibre-3eye [R=301,L,NC]
+RewriteRule ^projets/projetfibre/Design\.html$ /fr/projects/conception-reseau-ftth [R=301,L,NC]
+RewriteRule ^projets/projetfibre/infrastructure(_fibre)?\.html$ /fr/projects/infrastructure-fibre-pni [R=301,L,NC]
+RewriteRule ^projets/projetfibre/Optical\.html$ /fr/projects/deploiement-optique [R=301,L,NC]
+RewriteRule ^projets/projetcarto/Digitalisation\.html$ /fr/projects/digitalisation-las-ppg [R=301,L,NC]
+RewriteRule ^projets/projetcarto/Infrastructure\.html$ /fr/projects/infrastructure-reseau-electrique [R=301,L,NC]
+RewriteRule ^projets/projetcarto/LIDAR\.html$ /fr/projects/classification-lidar [R=301,L,NC]
+RewriteRule ^projets/projetcarto/Quality\.html$ /fr/projects/controle-qualite-aree-grigie-lombardie [R=301,L,NC]
+RewriteRule ^projets/projetBIM/a[^/]*rien\.html$ /fr/projects/batiment-administratif-enav [R=301,L,NC]
+RewriteRule ^projets/projetBIM/Crespi\.html$ /fr/projects/rehabilitation-site-historique-crespi [R=301,L,NC]
+RewriteRule ^projets/projetBIM/mep\.html$ /fr/projects/maquette-execution-mep [R=301,L,NC]
+RewriteRule ^projets/projetBIM/Rasori\.html$ /fr/projects/reconversion-batiment-rasori [R=301,L,NC]
+RewriteRule ^projets/projetBIM/structure\.html$ /fr/projects/maquette-structure-as-built [R=301,L,NC]
+RewriteRule ^projets/projetBIM/telecom\.html$ /fr/projects/maquettes-bim-telecom-lod500 [R=301,L,NC]
+RewriteRule ^projets/projetinfo/smartown\.html$ /fr/projects/smartown-application-web-sig [R=301,L,NC]
+RewriteRule ^projets/projetinfo/tango\.html$ /fr/projects/tango-gestion-des-taches [R=301,L,NC]
+RewriteRule ^projets(/.*)?$ /fr/projects [R=301,L,NC]
+
+# --- 3. Language of the home page: saved choice, then browser languages, then French ---
+# The language switcher stores the choice in the wolo_locale cookie.
+RewriteCond %{HTTP_COOKIE} (?:^|;\s*)wolo_locale=(fr|en|it)(?:;|$)
+RewriteRule ^$ /%1 [R=302,L]
+# First supported language in Accept-Language (e.g. "de-DE,de;q=0.9,en;q=0.8" gives en).
+RewriteCond %{HTTP:Accept-Language} ^(?:\s*(?!(?:fr|en|it)\b)[^,]*,)*\s*it\b [NC]
+RewriteRule ^$ /it [R=302,L]
+RewriteCond %{HTTP:Accept-Language} ^(?:\s*(?!(?:fr|en|it)\b)[^,]*,)*\s*en\b [NC]
+RewriteRule ^$ /en [R=302,L]
+RewriteRule ^$ /fr [R=302,L]
+
+# Sections typed without a language go to the French page.
+RewriteRule ^(about|contact|projects|services)(/.*)?$ /fr/$1$2 [R=301,L,NC]
+
+# --- 4. Clean URLs -----------------------------------------------------------------
+# /fr/projects.html and /fr/projects/ → /fr/projects
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?]
+RewriteCond %1 !^404$
+RewriteRule ^ /%1 [R=301,L,NE]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+# /fr/projects → serve fr/projects.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+
+# --- 5. Headers ------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  # Turn on once https works on wolo.tn and every subdomain (cannot be undone for a year):
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # The home-page redirect depends on these request headers.
+  Header always merge Vary "Accept-Language, Cookie" "expr=%{REQUEST_URI} == '/'"
+
+  # Pages and their navigation data change with every deployment: always revalidate.
+  <FilesMatch "\.(html|txt|xml|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Scripts, styles and fonts have a content hash in their name: cache for a year.
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  # Images keep their name when replaced: cache for a week.
+  <If "%{REQUEST_URI} =~ m#^/(_img|images|brand)/#">
+    Header set Cache-Control "public, max-age=604800"
+  </If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json application/xml application/manifest+json image/svg+xml
+</IfModule>

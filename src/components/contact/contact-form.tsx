@@ -11,6 +11,9 @@ import { cn } from "@/lib/utils";
 type Labels = Dictionary["contact"];
 type Status = "idle" | "sending" | "sent" | "error" | "unavailable";
 
+/** PHP handler deployed with the static site (public/api/contact.php). */
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "/api/contact.php";
+
 export function ContactForm({ labels }: { labels: Labels }) {
   const [status, setStatus] = useState<Status>("idle");
   const [cv, setCv] = useState<File | null>(null);
@@ -33,7 +36,7 @@ export function ContactForm({ labels }: { labels: Labels }) {
     Object.entries(data).forEach(([k, v]) => body.append(k, v ?? ""));
     if (cv) body.append("cv", cv);
     try {
-      const res = await fetch("/api/contact", { method: "POST", body });
+      const res = await fetch(ENDPOINT, { method: "POST", body });
       if (res.ok) {
         setStatus("sent");
         reset();

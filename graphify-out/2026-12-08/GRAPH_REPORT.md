@@ -1,38 +1,39 @@
 # Graph Report - wolo-website  (2026-12-08)
 
 ## Corpus Check
-- 69 files · ~1,357,104 words
+- 80 files · ~1,366,861 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 427 nodes · 1004 edges · 20 communities (15 shown, 5 thin omitted)
+- 476 nodes · 1073 edges · 21 communities (17 shown, 4 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 9 edges (avg confidence: 0.53)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bdcb54b9`
+- Built from commit: `51714892`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- services/[slug]/page.tsx
-- countries.tsx
-- proxy.ts
+- config.ts
+- contact.php
+- media-image.tsx
 - dependencies
 - devDependencies
 - compilerOptions
 - cn
-- Locale
-- contact-form.tsx
+- utils.ts
+- optimize-images.mjs
 - projects/[slug]/page.tsx
-- projects.ts
+- preview.mjs
 - delivered-tiles.tsx
-- README.md
+- WOLO website
 - AGENTS.md
-- not-found.tsx
+- fix-segment-files.mjs
 - eslint.config.mjs
-- next.config.ts
+- image-loader.ts
 - build-image-manifest.py
+- manifest.ts
 - chain-scenes.ts
 
 ## God Nodes (most connected - your core abstractions)
@@ -40,7 +41,7 @@
 2. `hasLocale()` - 25 edges
 3. `getDictionary()` - 23 edges
 4. `Locale` - 21 edges
-5. `routes` - 16 edges
+5. `routes` - 19 edges
 6. `compilerOptions` - 16 edges
 7. `pageMetadata()` - 15 edges
 8. `Reveal()` - 14 edges
@@ -62,83 +63,91 @@
 ## Import Cycles
 - None detected.
 
-## Communities (20 total, 5 thin omitted)
+## Communities (21 total, 4 thin omitted)
 
-### Community 0 - "services/[slug]/page.tsx"
-Cohesion: 0.10
-Nodes (37): teamImage, visionImage, archivo, dynamicParams, LocaleLayout(), plexMono, plexSans, viewport (+29 more)
+### Community 0 - "config.ts"
+Cohesion: 0.06
+Nodes (44): metadata, dynamicParams, LocaleLayout(), viewport, dynamic, metadata, dynamic, sitemap() (+36 more)
 
-### Community 1 - "countries.tsx"
-Cohesion: 0.15
-Nodes (17): Countries(), arc(), CountriesMap(), fmtCoord(), labelSide, placement, px(), py() (+9 more)
+### Community 1 - "contact.php"
+Cohesion: 0.24
+Nodes (4): build_message(), encode_header(), mailbox(), one_line()
 
-### Community 2 - "proxy.ts"
-Cohesion: 0.50
-Nodes (4): defaultLocale, config, preferredLocale(), proxy()
+### Community 2 - "media-image.tsx"
+Cohesion: 0.36
+Nodes (5): ImagePlaceholder(), Props, imageManifest, hasImage(), media
 
 ### Community 3 - "dependencies"
-Cohesion: 0.06
-Nodes (31): clsx, @formatjs/intl-localematcher, @hookform/resolvers, lucide-react, motion, negotiator, next, nodemailer (+23 more)
+Cohesion: 0.08
+Nodes (25): clsx, @hookform/resolvers, lucide-react, motion, next, dependencies, clsx, @hookform/resolvers (+17 more)
 
 ### Community 4 - "devDependencies"
 Cohesion: 0.07
-Nodes (29): eslint, eslint-config-next, devDependencies, eslint, eslint-config-next, tailwindcss, @tailwindcss/turbopack, @types/negotiator (+21 more)
+Nodes (27): eslint, eslint-config-next, devDependencies, eslint, eslint-config-next, sharp, tailwindcss, @tailwindcss/turbopack (+19 more)
 
 ### Community 5 - "compilerOptions"
 Cohesion: 0.07
 Nodes (28): dom, dom.iterable, esnext, **/*.mts, .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts, node_modules (+20 more)
 
 ### Community 6 - "cn"
-Cohesion: 0.10
-Nodes (25): Gallery(), GalleryImage, Labels, Props, arrange(), Arrow(), CardTile(), ease (+17 more)
+Cohesion: 0.06
+Nodes (41): Gallery(), GalleryImage, Labels, Props, arrange(), Arrow(), CardTile(), ease (+33 more)
 
-### Community 7 - "Locale"
-Cohesion: 0.09
-Nodes (28): BarList(), BarRow, Props, Comparison(), DataTable(), CHART_COLORS, COUNTERS, HomeHero() (+20 more)
+### Community 7 - "utils.ts"
+Cohesion: 0.07
+Nodes (33): BarList(), BarRow, Props, Comparison(), DataTable(), CHART_COLORS, ContactForm(), Labels (+25 more)
 
-### Community 8 - "contact-form.tsx"
+### Community 8 - "optimize-images.mjs"
 Cohesion: 0.27
-Nodes (10): POST(), ContactForm(), Labels, Status, checkCv(), ContactErrorKey, ContactInput, contactSchema (+2 more)
+Nodes (9): cacheDir, main(), outDir, processImage(), publicDir, root, SOURCES, walk() (+1 more)
 
 ### Community 9 - "projects/[slug]/page.tsx"
-Cohesion: 0.14
-Nodes (33): AboutPage(), generateMetadata(), ContactPage(), generateMetadata(), generateMetadata(), generateMetadata(), HomePage(), generateMetadata() (+25 more)
+Cohesion: 0.08
+Nodes (61): AboutPage(), generateMetadata(), teamImage, visionImage, ContactPage(), generateMetadata(), generateMetadata(), generateMetadata() (+53 more)
 
-### Community 10 - "projects.ts"
-Cohesion: 0.12
-Nodes (19): ProjectCard(), Props, text(), ImagePlaceholder(), MediaImage(), Props, dataChain, imageManifest (+11 more)
+### Community 10 - "preview.mjs"
+Cohesion: 0.22
+Nodes (4): LOCALES, port, root, TYPES
 
 ### Community 11 - "delivered-tiles.tsx"
-Cohesion: 0.07
-Nodes (36): DeliveredTiles(), from, layout, numberSize, appear(), contour(), Contours(), draw() (+28 more)
+Cohesion: 0.09
+Nodes (29): from, layout, numberSize, appear(), contour(), Contours(), draw(), Fiber() (+21 more)
 
-### Community 12 - "README.md"
-Cohesion: 0.50
-Nodes (3): Deploy on Vercel, Getting Started, Learn More
+### Community 12 - "WOLO website"
+Cohesion: 0.22
+Nodes (8): Building, Checks after deploying, Deployment (OVH shared hosting, SFTP), Development, First deployment, Later deployments, Project layout, WOLO website
+
+### Community 14 - "fix-segment-files.mjs"
+Cohesion: 0.67
+Nodes (3): filesUnder(), outDir, walk()
+
+### Community 16 - "image-loader.ts"
+Cohesion: 0.43
+Nodes (5): nextConfig, imageLoader(), WIDTHS, IMAGE_THUMB_WIDTHS, IMAGE_WIDTHS
 
 ### Community 19 - "chain-scenes.ts"
 Cohesion: 0.06
 Nodes (37): appFrame, appMap, appMini, appRows, bim(), bimEdges, Box, boxEdges() (+29 more)
 
 ## Knowledge Gaps
-- **145 isolated node(s):** `eslintConfig`, `nextConfig`, `name`, `version`, `private` (+140 more)
+- **160 isolated node(s):** `eslintConfig`, `nextConfig`, `name`, `version`, `private` (+155 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `cn` to `services/[slug]/page.tsx`, `countries.tsx`, `Locale`, `contact-form.tsx`, `projects.ts`, `delivered-tiles.tsx`, `chain-scenes.ts`?**
-  _High betweenness centrality (0.066) - this node is a cross-community bridge._
-- **Why does `hasLocale()` connect `projects/[slug]/page.tsx` to `services/[slug]/page.tsx`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **Why does `dependencies` connect `dependencies` to `devDependencies`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `config.ts`, `media-image.tsx`, `utils.ts`, `projects/[slug]/page.tsx`, `delivered-tiles.tsx`, `chain-scenes.ts`?**
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+- **Why does `hasLocale()` connect `projects/[slug]/page.tsx` to `config.ts`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `routes` connect `config.ts` to `projects/[slug]/page.tsx`, `delivered-tiles.tsx`, `utils.ts`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **What connects `eslintConfig`, `nextConfig`, `name` to the rest of the system?**
-  _145 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `services/[slug]/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.10282485875706214 - nodes in this community are weakly interconnected._
+  _160 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `config.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.06378378378378378 - nodes in this community are weakly interconnected._
 - **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07142857142857142 - nodes in this community are weakly interconnected._
